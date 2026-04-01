@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Kaimoottil — Junior Data Analyst · Boskalis Abu Dhabi</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #003366;
+    --teal:   #006B8A;
+    --teal2:  #00A3CC;
+    --ocean:  #001E3C;
+    --deep:   #000D1A;
+    --card:   #011224;
+    --border: #0A2A45;
+    --text:   #D0E8F5;
+    --muted:  #5D8FA8;
+    --mono:   #00C9FF;
+    --white:  #F0F8FF;
+    --grid: rgba(0, 107, 138, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(0,13,26,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--teal2);
+    letter-spacing: 0.04em;
+  }
+  .nav-brand span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal2); }
+
+  /* ── HERO ────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+    gap: 4rem;
+  }
+
+  .hero-ocean-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at 60% 50%, rgba(0,107,138,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(0,51,102,0.2) 0%, transparent 50%),
+      linear-gradient(180deg, var(--deep) 0%, var(--ocean) 100%);
+  }
+
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Animated wave lines */
+  .wave-lines {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 200px; overflow: hidden; opacity: 0.15;
+  }
+  .wave-lines svg { width: 200%; animation: wavescroll 12s linear infinite; }
+  @keyframes wavescroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero-left { position: relative; z-index: 1; }
+  .hero-right { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal2);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: fadeIn 0.7s ease both;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--teal2);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 1rem;
+    animation: fadeIn 0.7s 0.1s ease both;
+  }
+  h1 .accent { color: var(--teal2); }
+
+  .hero-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    animation: fadeIn 0.7s 0.2s ease both;
+  }
+
+  .hero-pitch {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+    animation: fadeIn 0.7s 0.3s ease both;
+  }
+  .hero-pitch strong { color: var(--teal2); font-weight: 600; }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeIn 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .btn-primary:hover { background: var(--teal2); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .btn-ghost:hover { border-color: var(--teal2); color: var(--white); }
+
+  /* Stat cards right side */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    animation: fadeIn 0.7s 0.5s ease both;
+  }
+  .stat-card {
+    background: rgba(1,18,36,0.7);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+  .stat-card:hover { border-color: var(--teal); }
+  .stat-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: 500;
+    color: var(--teal2);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTIONS ────────────────────────────────────── */
+  section { padding: 6rem 4rem; }
+
+  .section-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal2);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-mono::after {
+    content: '';
+    flex: 1; max-width: 60px; height: 1px;
+    background: var(--teal);
+    opacity: 0.4;
+  }
+
+  h2.section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  h2.section-title .accent { color: var(--teal2); }
+  .section-sub { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin-bottom: 3.5rem; }
+
+  /* ── WHY BOSKALIS ────────────────────────────────── */
+  .why-section { background: var(--ocean); }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .why-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .why-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .why-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .why-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+  .why-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.75; }
+  .why-card p strong { color: var(--teal2); font-weight: 500; }
+
+  /* ── JD MATCH ────────────────────────────────────── */
+  .match-section { background: var(--deep); }
+  .match-table { width: 100%; border-collapse: collapse; }
+  .match-table thead tr { border-bottom: 1px solid var(--teal); }
+  .match-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal2);
+    padding: 0.8rem 1.2rem;
+    text-align: left;
+  }
+  .match-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid rgba(10,42,69,0.8);
+    font-size: 0.88rem;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .match-table tr:hover td { background: rgba(0,107,138,0.05); }
+  .match-table td:first-child { color: var(--muted); width: 36%; }
+  .match-table td:nth-child(2) { color: var(--text); }
+  .live-badge {
+    display: inline-block;
+    background: rgba(0,201,255,0.1);
+    border: 1px solid rgba(0,201,255,0.25);
+    color: var(--teal2);
+    padding: 0.15rem 0.55rem;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-left: 0.6rem;
+    vertical-align: middle;
+  }
+
+  /* ── EXPERIENCE ──────────────────────────────────── */
+  .exp-section { background: var(--ocean); }
+  .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    border-left: 3px solid var(--teal);
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--teal2); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-header h3 { font-size: 1.05rem; font-weight: 600; color: var(--white); }
+  .exp-co {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--teal2);
+    margin-top: 0.2rem;
+  }
+  .exp-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .exp-card ul { list-style: none; }
+  .exp-card ul li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding: 0.22rem 0 0.22rem 1.2rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-card ul li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--teal);
+    font-size: 0.8rem;
+  }
+  .exp-card ul li strong { color: var(--text); font-weight: 500; }
+
+  /* ── DATA SKILLS ─────────────────────────────────── */
+  .skills-section { background: var(--deep); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .skill-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.6rem;
+  }
+  .skill-block h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--teal2);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .skill-tag {
+    background: rgba(0,107,138,0.1);
+    border: 1px solid rgba(0,107,138,0.3);
+    color: var(--text);
+    padding: 0.28rem 0.65rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── PROJECTS ────────────────────────────────────── */
+  .proj-section { background: var(--ocean); }
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    transition: border-color 0.2s;
+  }
+  .proj-card:hover { border-color: var(--teal); }
+  .proj-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .proj-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+  .proj-card p strong { color: var(--teal2); font-weight: 500; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .proj-tag {
+    background: rgba(0,51,102,0.4);
+    color: var(--muted);
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── CREDENTIALS ─────────────────────────────────── */
+  .creds-section { background: var(--deep); }
+  .creds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .cred-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cred-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(0,107,138,0.15);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .cred-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+  .cred-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── CONTACT ─────────────────────────────────────── */
+  .contact-section {
+    background: var(--ocean);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .contact-section .section-mono { justify-content: center; }
+  .contact-section .section-mono::after { display: none; }
+  .contact-section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .contact-section p { color: var(--muted); margin-bottom: 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.8rem 1.6rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--teal2); color: var(--white); }
+
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .why-grid, .proj-grid, .creds-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">GK<span> / Junior Data Analyst</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Boskalis</a></li>
+    <li><a href="#match">JD Match</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ocean-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="wave-lines">
+    <svg viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 100 C180 60 360 140 540 100 C720 60 900 140 1080 100 C1260 60 1440 140 1440 100 C1620 60 1800 140 1980 100 C2160 60 2340 140 2520 100 C2700 60 2880 140 2880 100" stroke="#006B8A" stroke-width="1.5" opacity="0.5"/>
+      <path d="M0 130 C180 90 360 170 540 130 C720 90 900 170 1080 130 C1260 90 1440 170 1440 130 C1620 90 1800 170 1980 130 C2160 90 2340 170 2520 130 C2700 90 2880 170 2880 130" stroke="#003366" stroke-width="1" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Applying · Boskalis · Abu Dhabi · Junior Data Analyst</div>
+    <h1>George<br><span class="accent">Kaimoottil</span></h1>
+    <p class="hero-role">// data pipelines · insight reporting · stakeholder analytics</p>
+    <p class="hero-pitch">
+      I build the <strong>data infrastructure that makes decisions possible</strong> — validating sources, maintaining reports, and translating raw numbers into insights that non-technical stakeholders can act on. For 2+ years, I've done this in <strong>live UAE and KSA environments</strong> where data errors have real operational consequences. Boskalis builds infrastructure at global scale. I want to be the analyst making sure the data behind those decisions is airtight.
+    </p>
+    <div class="hero-ctas">
+      <a href="#match" class="btn-primary">View JD Alignment</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years live data ops<br>UAE & KSA markets</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Active records<br>maintained, zero errors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7×</div>
+        <div class="stat-label">Reporting pipeline<br>performance uplift</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Reporting overhead<br>reduced at enterprise level</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BOSKALIS -->
+<section class="why-section" id="why">
+  <div class="section-mono">Alignment</div>
+  <h2 class="section-title">Why <span class="accent">Boskalis</span></h2>
+  <p class="section-sub">Data isn't abstract at Boskalis — it underpins decisions on dredging, maritime, and infrastructure projects where the margin for error is zero. That's the standard I've been working to.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⚓</div>
+      <h3>Operational Data Has Real Consequences</h3>
+      <p>Boskalis operates in environments — ports, pipelines, marine infrastructure — where <strong>data accuracy isn't a KPI, it's a safety requirement</strong>. I've maintained government-compliance-grade records under zero-disruption requirements. That mindset translates directly.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌐</div>
+      <h3>Multi-Territory, Multi-Source Data</h3>
+      <p>Boskalis works across 90+ countries with diverse data sources. I've managed <strong>cross-territory data pipelines for UAE and KSA simultaneously</strong> — reconciling discrepancies, enforcing schema consistency, and keeping stakeholders in both markets informed.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <h3>Insight That Enables Decisions</h3>
+      <p>Boskalis values data-driven decision-making at the project and organizational level. I've translated raw operational data into <strong>stakeholder-ready reports for non-technical senior leadership</strong> — telling a clear story with numbers, not just presenting them.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚀</div>
+      <h3>Creating New Horizons — I Mean It</h3>
+      <p>Boskalis's mission is creating new horizons through sustainable infrastructure solutions. The <strong>Oxford ML Summer School, Harvard HPAIR, NIT Trichy research</strong> — these aren't CV padding. They reflect a genuine belief that the best analysts keep expanding their horizon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JD MATCH -->
+<section class="match-section" id="match">
+  <div class="section-mono">Requirements vs. Record</div>
+  <h2 class="section-title">JD <span class="accent">Mapped</span></h2>
+  <p class="section-sub">Every responsibility and profile requirement in the job description is covered by documented, live experience.</p>
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th>Boskalis Requirement</th>
+        <th>My Evidence <span class="live-badge">Live</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Collect, validate, and analyze data from multiple sources</td>
+        <td>Daily at Reach Group — multi-source enterprise data from UAE and KSA systems, schema validation, quality enforcement before any report goes out</td>
+      </tr>
+      <tr>
+        <td>Develop and maintain reports and dashboards</td>
+        <td>Territory-wide stock and sales reports for enterprise clients; government-level reporting infrastructure at Emdad; real-time Firebase dashboards at Chamberly</td>
+      </tr>
+      <tr>
+        <td>Translate data into clear insights and presentations for stakeholders</td>
+        <td>Delivered operational reports to senior non-technical leadership at Reach Group; published academic findings requiring structured data storytelling in quantitative research</td>
+      </tr>
+      <tr>
+        <td>Support improvements in data quality, reporting, and processes</td>
+        <td>Set up monitoring and alerting at Emdad to catch data issues before stakeholders see them; 7× pipeline performance improvement at Reach Group; PII-compliant data architecture</td>
+      </tr>
+      <tr>
+        <td>Strong analytical and logical thinking</td>
+        <td>Published ML research; Oxford ML Summer School 2025; NIT Trichy CV research; precision/recall evaluation under class imbalance — structured analytical thinking, academically tested</td>
+      </tr>
+      <tr>
+        <td>Excel and BI tools proficiency</td>
+        <td>Advanced Excel (pivot tables, VLOOKUP/XLOOKUP, conditional formatting, data validation); Python (pandas, NumPy); SQL; dashboard outputs for government and commercial clients</td>
+      </tr>
+      <tr>
+        <td>Strong interpersonal skills — engage with stakeholders and understand business needs</td>
+        <td>Primary cross-territory data contact for two markets; direct accountability to US leadership at Maura; translated complex technical trade-offs into clear recommendations for non-technical clients</td>
+      </tr>
+      <tr>
+        <td>Detail-oriented, structured, proactive, willingness to learn</td>
+        <td>Zero-disruption government system rebuild; AWS certified; Oxford ML accepted; Harvard HPAIR selected — these require applying; learning is documented behaviour, not an adjective</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-mono">Work History</div>
+  <h2 class="section-title">Experience <span class="accent">in Production</span></h2>
+  <p class="section-sub">Not classroom exercises. Live data operations in enterprise and government environments, right now.</p>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3>Technical Staff — Commercial Client Operations</h3>
+          <div class="exp-co">Reach Group · Dubai, UAE</div>
+        </div>
+        <div class="exp-date">May 2025 – Present</div>
+      </div>
+      <ul>
+        <li><strong>Collected, validated, and maintained</strong> structured data from multiple enterprise systems across UAE and KSA simultaneously — enforcing schema consistency and data quality standards</li>
+        <li>Generated <strong>territory-wide stock and sales reports</strong> for senior stakeholders — translating raw operational data into clear, decision-ready insights for non-technical leadership</li>
+        <li>Served as <strong>primary data point-of-contact</strong> for all cross-territory queries on pricing, status, and product details — resolving discrepancies through structured analysis</li>
+        <li>Delivered <strong>7× system performance improvement</strong> through pipeline re-architecture; reduced reporting overhead by 40% at government-client level</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3>Critical Systems Support Engineer</h3>
+          <div class="exp-co">Emdad Human Resources · Riyadh, KSA (Remote)</div>
+        </div>
+        <div class="exp-date">Oct 2024 – Present</div>
+      </div>
+      <ul>
+        <li>Sole engineer on a live government system failure — <strong>diagnosed root cause from data inconsistencies</strong>, rebuilt with 500+ active records, zero service disruption in six weeks</li>
+        <li>Established <strong>data monitoring and alerting</strong> — surfacing data quality issues before they reached stakeholders; maintained audit-ready records under strict compliance requirements</li>
+        <li>Implemented PII-compliant data architecture for a government HR system — privacy-by-design data pipeline with role-based access controls</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3>AI Systems Engineer Intern</h3>
+          <div class="exp-co">Maura · MIT-Founded Startup · UAE (Hybrid)</div>
+        </div>
+        <div class="exp-date">Jun 2024 – Apr 2025</div>
+      </div>
+      <ul>
+        <li>Owned <strong>full data lifecycle</strong>: collection → validation → feature extraction → model evaluation — reproducible pipelines with experiment tracking</li>
+        <li>Applied <strong>quantitative evaluation frameworks</strong> (precision/recall under class imbalance) — translating model performance into clear technical-stakeholder reports</li>
+        <li>Published research on Automatic Lyric Transcription — <strong>cross-domain ML methodology</strong>, evaluated for accuracy, calibration, and domain-shift robustness</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3>iOS Developer — Sensor Data Integration</h3>
+          <div class="exp-co">Chamberly · UAE</div>
+        </div>
+        <div class="exp-date">Aug 2023 – Jun 2024</div>
+      </div>
+      <ul>
+        <li>Built real-time sensor data pipelines (ARKit + Firebase) — <strong>designed data schemas, managed cloud storage, handled schema evolution</strong> across releases</li>
+        <li>Integrated Amazon ML API for exercise classification — translating model outputs into <strong>UI-level insights for end users</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-mono">Capabilities</div>
+  <h2 class="section-title">Technical <span class="accent">Toolkit</span></h2>
+  <p class="section-sub">Tools and methods used in live production environments — not coursework.</p>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <h3>Data & Reporting</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Excel (Advanced)</span>
+        <span class="skill-tag">Pivot Tables</span>
+        <span class="skill-tag">VLOOKUP / XLOOKUP</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Data Validation</span>
+        <span class="skill-tag">Dashboard Design</span>
+        <span class="skill-tag">Report Automation</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>Analysis & ML</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">pandas / NumPy</span>
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">Experiment Tracking</span>
+        <span class="skill-tag">Statistical Evaluation</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>Infrastructure & Cloud</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS (Certified)</span>
+        <span class="skill-tag">Firebase</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">ETL / ELT</span>
+        <span class="skill-tag">Pipeline Design</span>
+        <span class="skill-tag">Schema Validation</span>
+        <span class="skill-tag">PII Compliance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proj-section" id="projects">
+  <div class="section-mono">Relevant Projects</div>
+  <h2 class="section-title">Data <span class="accent">Projects</span></h2>
+  <p class="section-sub">Projects that demonstrate the specific analytical and data engineering skills relevant to this role.</p>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <h3>Face Recognition Attendance System</h3>
+      <p>End-to-end data pipeline: <strong>live inference → real-time Firebase DB updates → interactive attendance dashboard</strong>. Full production cycle from raw sensor data to stakeholder-facing UI with live reporting.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span><span class="proj-tag">Firebase</span><span class="proj-tag">Real-time DB</span><span class="proj-tag">Dashboard</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <h3>SLAM Simulation — Sensor Data Pipeline</h3>
+      <p>Sensor fusion pipeline — LiDAR + ROS + physics simulation — <strong>real-time spatial data collection, processing, and visualization</strong>. Directly analogous to maritime and infrastructure sensor data analysis.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">ROS</span><span class="proj-tag">LiDAR</span><span class="proj-tag">Sensor Fusion</span><span class="proj-tag">Gazebo</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <h3>Fruit Detection Analytics App (Client)</h3>
+      <p>Custom ML model pipeline: dataset → training → <strong>multi-metric quality analytics</strong> (blemish, grade, shape, location) → client-spec reporting UI. Measurable QA analytics delivered to precise client specifications.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">ML Pipeline</span><span class="proj-tag">Quality Analytics</span><span class="proj-tag">Client Reporting</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <h3>Automatic Lyric Transcription (Published Research)</h3>
+      <p>Quantitative ML research — CNN-based audio analysis <strong>evaluated across accuracy, calibration, and domain-shift robustness</strong>. Academic standard of data rigour; structured analysis and findings communication for peer review.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Published</span><span class="proj-tag">CNN</span><span class="proj-tag">Quantitative Evaluation</span><span class="proj-tag">Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="creds-section" id="credentials">
+  <div class="section-mono">Education & Credentials</div>
+  <h2 class="section-title">Verified <span class="accent">Background</span></h2>
+  <div class="creds-grid">
+    <div class="cred-card">
+      <div class="cred-icon">🎓</div>
+      <div>
+        <h4>B.Tech Computer Science & Engineering</h4>
+        <p>IIIT Kottayam · 2021–2025 · Data Structures, Mathematical Modelling, Probability & Statistics, Systems Design</p>
+      </div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">☁️</div>
+      <div>
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <p>Amazon Web Services · Feb 2024–Present · Active certification</p>
+      </div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🤖</div>
+      <div>
+        <h4>Oxford ML Summer School (OxML 2025)</h4>
+        <p>University of Oxford · 2025 · ML Fundamentals, Generative AI, Deep Learning evaluation</p>
+      </div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🏛️</div>
+      <div>
+        <h4>HPAIR Harvard Virtual Conference</h4>
+        <p>Harvard University · 2025 · Selected Delegate · Global trade & industry transitions</p>
+      </div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">📐</div>
+      <div>
+        <h4>NCM Advanced Mathematics Programme</h4>
+        <p>National Centre for Mathematics · 2024 · Selected alongside PhD candidates from IITs and IIScs</p>
+      </div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🔬</div>
+      <div>
+        <h4>Computer Vision Research — NIT Trichy</h4>
+        <p>Under Dr. M. Sridevi · 2023–2024 · Faculty-supervised summer research in CV & Image Processing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-mono">Let's Connect</div>
+  <h2>Ready to <span class="accent">Contribute</span></h2>
+  <p>UAE-based · Own visa · Immediate availability · Open to relocation Abu Dhabi</p>
+  <div class="contact-links">
+    <a href="mailto:georgevjr03@gmail.com" class="contact-link">✉ georgevjr03@gmail.com</a>
+    <a href="tel:+971509382514" class="contact-link">📞 +971 50 938 2514</a>
+    <a href="https://github.com/georgevjr03" class="contact-link" target="_blank">⌨ github.com/georgevjr03</a>
+  </div>
+</section>
+
+<footer>
+  GEORGE VARUGHESE KAIMOOTTIL &nbsp;·&nbsp; JUNIOR DATA ANALYST APPLICATION &nbsp;·&nbsp; BOSKALIS ABU DHABI &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
